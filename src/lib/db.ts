@@ -85,7 +85,7 @@ function defaultProfile(uid: string): UserProfile {
     weeklyHours: 8,
     preferredLanguage: 'English',
     preferredFormat: 'Mixed (reading, projects, practice)',
-    onboardingCompleted: true,
+    onboardingCompleted: false,
     role: 'learner',
     createdAt: now,
     updatedAt: now,
@@ -123,7 +123,12 @@ export async function loadLearnerWorkspace(uid: string): Promise<LearnerWorkspac
 
 export async function updateUserProfile(uid: string, updates: Partial<UserProfile>): Promise<void> {
   const current = readJson<UserProfile>('profile', defaultProfile(uid));
-  writeJson('profile', { ...current, ...updates, updatedAt: new Date().toISOString() });
+  writeJson('profile', {
+    ...current,
+    ...updates,
+    onboardingCompleted: updates.onboardingCompleted ?? current.onboardingCompleted ?? true,
+    updatedAt: new Date().toISOString(),
+  });
 }
 
 export async function saveUserSettings(

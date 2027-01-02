@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { loadLearnerWorkspace } from './lib/db';
+import { loadLearnerWorkspace, updateUserProfile, upsertSkill } from './lib/db';
+import { LandingPage } from './components/LandingPage';
+import { OnboardingWizard } from './components/OnboardingWizard';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ThemeProvider, useTheme } from './components/ThemeProvider';
 import { AppShell } from './components/AppShell';
@@ -17,7 +19,7 @@ import { NotificationsView } from './components/modules/NotificationsView';
 import { HelpSupportView } from './components/modules/HelpSupportView';
 import { ProfileView } from './components/modules/ProfileView';
 import { SettingsView } from './components/modules/SettingsView';
-import type { LearnerWorkspaceData, NavSection } from './types/edupath';
+import type { LearnerWorkspaceData, NavSection, UserProfile } from './types/edupath';
 
 const LOCAL_UID = 'local_learner';
 
@@ -44,6 +46,13 @@ function EdupathApp() {
   const [loadingWorkspace, setLoadingWorkspace] = useState(true);
   const [activeSection, setActiveSection] = useState<NavSection>('dashboard');
   const [pendingAiPrompt, setPendingAiPrompt] = useState<string | null>(null);
+  const [hasEntered, setHasEntered] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('edupath_entered') === '1';
+    } catch {
+      return false;
+    }
+  });
 
   const refreshWorkspace = useCallback(async () => {
     const ws = await loadLearnerWorkspace(LOCAL_UID);
@@ -71,6 +80,37 @@ function EdupathApp() {
     };
   }, [setPreference]);
 
+  const enterApp = () => {
+    try {
+      localStorage.setItem('edupath_entered', '1');
+    } catch {
+      // Storage unavailable: the landing page will show again next visit.
+    }
+    setHasEntered(true);
+  };
+
+  const completeOnboarding = async (updates: Partial<UserProfile>, seedSkills: string[]) => {
+    await updateUserProfile(LOCAL_UID, { ...updates, onboardingCompleted: true });
+    for (const name of seedSkills) {
+      if (workspace.skills.some((s) => s.name.toLowerCase() === name.toLowerCase())) continue;
+      await upsertSkill(LOCAL_UID, {
+        name: name.slice(0, 120),
+        category: 'Onboarding',
+        status: 'self_reported',
+        priority: 'medium',
+        evidence: 'Added during onboarding.',
+        scoringRationale: 'Self-reported. Verify with a Practice Lab assessment.',
+        source: 'onboarding',
+      });
+    }
+    await refreshWorkspace();
+  };
+
+  const skipOnboarding = async () => {
+    await updateUserProfile(LOCAL_UID, { onboardingCompleted: true });
+    await refreshWorkspace();
+  };
+
   const handleNavigate = (section: NavSection, aiPrompt?: string) => {
     setActiveSection(section);
     if (aiPrompt) setPendingAiPrompt(aiPrompt);
@@ -84,6 +124,20 @@ function EdupathApp() {
           <span>Loading EDUPATH…</span>
         </div>
       </div>
+    );
+  }
+
+  if (!hasEntered) {
+    return <LandingPage onEnterApp={enterApp} />;
+  }
+
+  if (workspace.profile && !workspace.profile.onboardingCompleted) {
+    return (
+      <OnboardingWizard
+        profile={workspace.profile}
+        onComplete={completeOnboarding}
+        onSkip={skipOnboarding}
+      />
     );
   }
 
