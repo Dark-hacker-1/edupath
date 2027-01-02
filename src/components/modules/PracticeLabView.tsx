@@ -83,18 +83,13 @@ export function PracticeLabView({ uid, workspace, onRefresh }: PracticeLabViewPr
       let scoreSum = 0;
       const evalMap: Record<string, EvalResult> = {};
 
-      for (const q of questions) {
-        if (q.type === 'mcq') {
-          const picked = mcqAnswers[q.id];
-          const isRight = picked !== undefined && picked === q.correctIndex;
-          if (isRight) {
-            correctCount++;
-            scoreSum += 100;
-          }
-        } else {
+      // Grade every open answer in parallel, so the wait is the slowest answer, not the sum of all.
+      const openResults = await Promise.all(
+        questions.map(async (q): Promise<EvalResult | null> => {
+          if (q.type === 'mcq') return null;
           const ans = (openAnswers[q.id] ?? '').trim();
           if (!ans) {
-            evalMap[q.id] = {
+            return {
               isCorrect: false,
               score: 0,
               feedback: 'No answer provided.',
@@ -102,21 +97,34 @@ export function PracticeLabView({ uid, workspace, onRefresh }: PracticeLabViewPr
               improvements: ['Write an explanation or solution attempt before submitting.'],
               nextStep: q.hint,
             };
-          } else {
-            const ev = await apiJson<EvalResult>('/api/ai/evaluate-answer', {
-              body: {
-                question: q.question,
-                userAnswer: ans,
-                expectedConcept: q.explanation,
-                difficulty,
-              },
-            });
-            evalMap[q.id] = ev;
-            scoreSum += ev.score;
-            if (ev.isCorrect) correctCount++;
           }
+          return apiJson<EvalResult>('/api/ai/evaluate-answer', {
+            body: {
+              question: q.question,
+              userAnswer: ans,
+              expectedConcept: q.explanation,
+              difficulty,
+            },
+          });
+        }),
+      );
+
+      questions.forEach((q, index) => {
+        if (q.type === 'mcq') {
+          const picked = mcqAnswers[q.id];
+          const isRight = picked !== undefined && picked === q.correctIndex;
+          if (isRight) {
+            correctCount++;
+            scoreSum += 100;
+          }
+          return;
         }
-      }
+        const ev = openResults[index];
+        if (!ev) return;
+        evalMap[q.id] = ev;
+        scoreSum += ev.score;
+        if (ev.isCorrect) correctCount++;
+      });
 
       setOpenEvals(evalMap);
       const finalScore = Math.round(scoreSum / questions.length);

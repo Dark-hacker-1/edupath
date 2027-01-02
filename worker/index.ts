@@ -2,6 +2,9 @@
 import { Buffer } from 'node:buffer';
 import type { z } from 'zod';
 import { generate, HttpError, type Env, type Part } from './ai';
+import { handleAccountRoute, type AccountEnv } from './account';
+
+export { AccountDO, SessionDO, UserDataDO } from './account';
 import {
   DOCUMENT_SCHEMA,
   EVALUATION_SCHEMA,
@@ -127,7 +130,10 @@ const analyzeDocument: Handler = async (request, env) => {
     throw new HttpError(400, 'Unsupported file format. Upload PDF, DOCX, TXT, or MD.');
   }
 
-  const analysis = requireList(await generate(env, { parts, schema: DOCUMENT_SCHEMA }), 'extractedSkills');
+  const analysis = requireList(
+    await generate(env, { parts, schema: DOCUMENT_SCHEMA, requiredList: 'extractedSkills' }),
+    'extractedSkills',
+  );
   return json({
     fileName: name,
     mimeType: file.type || 'application/octet-stream',
@@ -149,7 +155,7 @@ const skillGap: Handler = async (request, env) => {
     assessmentSummary ? `Assessment evidence: ${assessmentSummary}` : 'No formal assessments completed yet.',
     'Rules: Do NOT invent numerical competency scores. Only mark a skill "demonstrated" if explicit assessment evidence supports it. Self-reported skills without assessment evidence must stay "self_reported" or "not_assessed". Identify 8-12 essential required skills and classify gaps honestly as "missing" or "developing".',
   );
-  const data = await generate(env, { parts: [{ text: prompt }], schema: SKILL_GAP_SCHEMA });
+  const data = await generate(env, { parts: [{ text: prompt }], schema: SKILL_GAP_SCHEMA, requiredList: 'skills' });
   return json(requireList(data, 'skills'));
 };
 
@@ -170,7 +176,7 @@ const roadmap: Handler = async (request, env) => {
     skillGaps.length > 0 && `Priority skill gaps to close: ${skillGaps.join(', ')}`,
     'Create 4 progressive phases. Each phase must include concrete prerequisites, topics, practical exercises, a mini-project, a major project (or capstone milestone), an assessment idea, and 3-4 trackable learning objectives with realistic estimatedMinutes. Keep descriptions concise.',
   );
-  const data = await generate(env, { parts: [{ text: prompt }], schema: ROADMAP_SCHEMA });
+  const data = await generate(env, { parts: [{ text: prompt }], schema: ROADMAP_SCHEMA, requiredList: 'phases' });
   return json(requireList(data, 'phases'));
 };
 
@@ -181,7 +187,10 @@ const practice: Handler = async (request, env) => {
       ? 'All questions must be type "mcq" with exactly 4 distinct options and a valid 0-based correctIndex.'
       : 'All questions must be type "open" (short answer, code, or technical explanation) with an empty options array.';
   const prompt = `Create ${count} high-quality ${difficulty}-level ${mode} practice items on "${topic}". ${typeRule} Give each a unique id, a helpful hint, and a thorough explanation.`;
-  const data = requireList(await generate(env, { parts: [{ text: prompt }], schema: PRACTICE_SCHEMA }), 'questions');
+  const data = requireList(
+    await generate(env, { parts: [{ text: prompt }], schema: PRACTICE_SCHEMA, requiredList: 'questions' }),
+    'questions',
+  );
 
   const questions = (data.questions as Array<Record<string, unknown>>).map((q, index) => {
     const options = Array.isArray(q.options) ? q.options : [];
@@ -222,7 +231,7 @@ const evaluate: Handler = async (request, env) => {
 const projectIdeas: Handler = async (request, env) => {
   const { targetRole, skills = [], difficulty } = await readBody(request, projectsSchema, 'Invalid project request.');
   const prompt = `Suggest 3 practical ${difficulty}-level portfolio projects${targetRole ? ` for a learner targeting ${targetRole}` : ''}${skills.length ? ` focusing on ${skills.join(', ')}` : ''}. Include 4 concrete milestones for each project.`;
-  const data = await generate(env, { parts: [{ text: prompt }], schema: PROJECTS_SCHEMA });
+  const data = await generate(env, { parts: [{ text: prompt }], schema: PROJECTS_SCHEMA, requiredList: 'projects' });
   return json(requireList(data, 'projects'));
 };
 
@@ -249,6 +258,10 @@ export default {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
 
+    const clientIp = request.headers.get('cf-connecting-ip') ?? 'local';
+    const accountResponse = await handleAccountRoute(request, env as AccountEnv, url, clientIp);
+    if (accountResponse) return accountResponse;
+
     try {
       if (url.pathname === '/api/health') {
         return json({ status: 'ok', service: 'EDUPATH', aiConfigured: Boolean(env.AI) });
@@ -263,8 +276,7 @@ export default {
         return json({ error: 'Cross-origin requests are not allowed.' }, 403);
       }
       if (env.AI_LIMITER) {
-        const ip = request.headers.get('cf-connecting-ip') ?? 'local';
-        const { success } = await env.AI_LIMITER.limit({ key: ip });
+        const { success } = await env.AI_LIMITER.limit({ key: clientIp });
         if (!success) return json({ error: 'Too many requests. Please wait a minute and try again.' }, 429);
       }
       return await handler(request, env);

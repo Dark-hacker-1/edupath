@@ -17,6 +17,7 @@ import {
   X,
   Sun,
   Moon,
+  LogOut,
 } from 'lucide-react';
 import { EdupathLogo } from './Logo';
 import { useTheme } from './ThemeProvider';
@@ -27,6 +28,7 @@ interface AppShellProps {
   onSelect: (section: NavSection) => void;
   profile: UserProfile | null;
   unreadNotifications: number;
+  onSignOut?: () => void;
   children: ReactNode;
 }
 
@@ -86,6 +88,7 @@ export function AppShell({
   onSelect,
   profile,
   unreadNotifications,
+  onSignOut,
   children,
 }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -237,6 +240,18 @@ export function AppShell({
             >
               {resolved === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
+
+            {onSignOut && (
+              <button
+                type="button"
+                onClick={onSignOut}
+                title="Sign out"
+                aria-label="Sign out"
+                className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            )}
 
             <button
               type="button"

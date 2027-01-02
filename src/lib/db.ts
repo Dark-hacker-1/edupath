@@ -17,7 +17,7 @@ import type {
   LearnerWorkspaceData,
 } from '../types/edupath';
 
-const STORAGE_PREFIX = 'edupath_ws_v1_';
+import { STORAGE_PREFIX, trackLocalWrite } from './sync';
 
 function storageKey(key: string): string {
   return `${STORAGE_PREFIX}${key}`;
@@ -36,6 +36,7 @@ function readJson<T>(key: string, fallback: T): T {
 function writeJson<T>(key: string, value: T): void {
   try {
     localStorage.setItem(storageKey(key), JSON.stringify(value));
+    trackLocalWrite(storageKey(key));
   } catch {
     // Ignore storage quota errors gracefully
   }
@@ -85,7 +86,7 @@ function defaultProfile(uid: string): UserProfile {
     weeklyHours: 8,
     preferredLanguage: 'English',
     preferredFormat: 'Mixed (reading, projects, practice)',
-    onboardingCompleted: true,
+    onboardingCompleted: false,
     role: 'learner',
     createdAt: now,
     updatedAt: now,
@@ -123,7 +124,12 @@ export async function loadLearnerWorkspace(uid: string): Promise<LearnerWorkspac
 
 export async function updateUserProfile(uid: string, updates: Partial<UserProfile>): Promise<void> {
   const current = readJson<UserProfile>('profile', defaultProfile(uid));
-  writeJson('profile', { ...current, ...updates, updatedAt: new Date().toISOString() });
+  writeJson('profile', {
+    ...current,
+    ...updates,
+    onboardingCompleted: updates.onboardingCompleted ?? current.onboardingCompleted ?? true,
+    updatedAt: new Date().toISOString(),
+  });
 }
 
 export async function saveUserSettings(
@@ -514,6 +520,7 @@ export async function deleteConversation(_uid: string, convId: string): Promise<
   );
   try {
     localStorage.removeItem(storageKey(`msgs_${convId}`));
+    trackLocalWrite(storageKey(`msgs_${convId}`));
   } catch {
     // Ignore
   }
