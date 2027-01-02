@@ -50,7 +50,7 @@ export function MarkdownRenderer({ content }: { content: string }) {
             }
             return (
               <code
-                className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 font-mono text-[0.82em]"
+                className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-green-700 dark:text-green-300 font-mono text-[0.82em]"
                 {...props}
               >
                 {children}

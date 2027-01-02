@@ -141,7 +141,7 @@ export function SettingsView({
                 type="checkbox"
                 checked={row.value}
                 onChange={(e) => row.set(e.target.checked)}
-                className="w-4 h-4 accent-indigo-600"
+                className="w-4 h-4 accent-green-600"
               />
             </label>
           ))}
@@ -150,7 +150,7 @@ export function SettingsView({
           type="button"
           disabled={saving}
           onClick={() => handleSavePrefs()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-medium"
         >
           {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
           Save Preferences

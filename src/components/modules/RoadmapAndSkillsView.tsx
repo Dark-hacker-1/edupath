@@ -427,7 +427,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                   value={objectiveInput}
                   onChange={(e) => setObjectiveInput(e.target.value)}
                   placeholder="e.g. Build full-stack TypeScript and FastAPI web applications"
-                  className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                 />
               </div>
               <div className="md:col-span-4">
@@ -438,7 +438,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                   value={targetRoleInput}
                   onChange={(e) => setTargetRoleInput(e.target.value)}
                   placeholder="e.g. Backend Engineer"
-                  className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                 />
               </div>
               <div className="md:col-span-2">
@@ -451,7 +451,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                   max={80}
                   value={weeklyHoursInput}
                   onChange={(e) => setWeeklyHoursInput(Number(e.target.value))}
-                  className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-green-500/40"
                 />
               </div>
             </div>
@@ -473,7 +473,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                     type="button"
                     onClick={() => handleGenerateRoadmap()}
                     disabled={generatingRoadmap}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-green-600 hover:bg-green-700 text-white"
                   >
                     {generatingRoadmap ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
                     Confirm & Generate New Version
@@ -485,7 +485,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                 <button
                   type="submit"
                   disabled={generatingRoadmap}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors disabled:opacity-60"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg bg-green-600 hover:bg-green-700 text-white transition-colors disabled:opacity-60"
                 >
                   {generatingRoadmap ? <Loader2 className="w-4 h-4 animate-spin" /> : <Compass className="w-4 h-4" />}
                   {workspace.roadmaps.length > 0 ? 'Regenerate Roadmap' : 'Generate Roadmap'}
@@ -505,7 +505,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                   onClick={() => setSelectedRoadmapId(rm.id)}
                   className={`px-2.5 py-1 rounded-md border transition-colors ${
                     activeRoadmap?.id === rm.id
-                      ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-medium'
+                      ? 'border-green-500 bg-green-50 dark:bg-green-950/60 text-green-700 dark:text-green-300 font-medium'
                       : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                   }`}
                 >
@@ -557,7 +557,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
                         <div>
-                          <span className="font-mono text-xs text-indigo-600 dark:text-indigo-400">
+                          <span className="font-mono text-xs text-green-600 dark:text-green-400">
                             Phase 0{phaseIndex + 1} · {phase.durationWeeks} weeks
                           </span>
                           <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mt-0.5">
@@ -674,13 +674,13 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                 value={gapRole}
                 onChange={(e) => setGapRole(e.target.value)}
                 placeholder="e.g. Cybersecurity Analyst, Full-Stack Developer, Data Engineer"
-                className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
               />
             </div>
             <button
               type="submit"
               disabled={analyzingGaps}
-              className="h-10 px-5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium inline-flex items-center gap-2 whitespace-nowrap disabled:opacity-60"
+              className="h-10 px-5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-sm font-medium inline-flex items-center gap-2 whitespace-nowrap disabled:opacity-60"
             >
               {analyzingGaps ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
               Run Skill Gap Analysis
@@ -783,7 +783,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                         <td className="py-3 px-4 max-w-md text-slate-600 dark:text-slate-400">
                           <p>{sk.evidence || 'No evidence recorded yet.'}</p>
                           {sk.recommendedAction && (
-                            <p className="mt-1 text-indigo-600 dark:text-indigo-400">{sk.recommendedAction}</p>
+                            <p className="mt-1 text-green-600 dark:text-green-400">{sk.recommendedAction}</p>
                           )}
                         </td>
                         <td className="py-3 px-4 text-right">
@@ -820,7 +820,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
               onChange={handleUploadDoc}
               className="hidden"
             />
-            <div className="mx-auto w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+            <div className="mx-auto w-11 h-11 rounded-xl bg-green-50 dark:bg-green-950/60 text-green-600 dark:text-green-400 flex items-center justify-center mb-3">
               {uploadingDoc ? <Loader2 className="w-5 h-5 animate-spin" /> : <Upload className="w-5 h-5" />}
             </div>
             <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
@@ -833,17 +833,17 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
               type="button"
               disabled={uploadingDoc}
               onClick={() => fileInputRef.current?.click()}
-              className="mt-5 px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors disabled:opacity-60"
+              className="mt-5 px-5 py-2.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-sm font-medium transition-colors disabled:opacity-60"
             >
               {uploadingDoc ? 'Extracting insights…' : 'Upload Document'}
             </button>
           </div>
 
           {draftDoc && (
-            <div className="bg-white dark:bg-slate-900 border border-indigo-300 dark:border-indigo-700 rounded-xl p-6 space-y-5">
+            <div className="bg-white dark:bg-slate-900 border border-green-300 dark:border-green-700 rounded-xl p-6 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
                 <div>
-                  <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium">Review Before Saving</p>
+                  <p className="text-xs text-green-600 dark:text-green-400 font-medium">Review Before Saving</p>
                   <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white">{draftDoc.fileName}</h3>
                 </div>
                 <div className="flex items-center gap-2">
@@ -858,7 +858,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                     type="button"
                     disabled={savingDoc}
                     onClick={handleConfirmSaveDocument}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-green-600 hover:bg-green-700 text-white"
                   >
                     {savingDoc ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                     Save Reviewed Insights
@@ -885,7 +885,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                           onChange={(e) =>
                             setSelectedExtracted((prev) => ({ ...prev, [sk.name]: e.target.checked }))
                           }
-                          className="mt-0.5 accent-indigo-600"
+                          className="mt-0.5 accent-green-600"
                         />
                         <div>
                           <p className="font-medium text-slate-800 dark:text-slate-200">
@@ -953,7 +953,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                     <div>
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-2 min-w-0">
-                          <FileText className="w-4 h-4 text-indigo-600 shrink-0" />
+                          <FileText className="w-4 h-4 text-green-600 shrink-0" />
                           <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{d.fileName}</p>
                         </div>
                         <button
@@ -982,7 +982,7 @@ export function RoadmapAndSkillsView({ uid, workspace, onRefresh }: RoadmapAndSk
                           await markDocumentReviewed(uid, d.id);
                           await onRefresh();
                         }}
-                        className="self-start text-xs font-medium text-indigo-600 hover:underline"
+                        className="self-start text-xs font-medium text-green-600 hover:underline"
                       >
                         Mark reviewed
                       </button>

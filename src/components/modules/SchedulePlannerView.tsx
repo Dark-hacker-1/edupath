@@ -149,7 +149,7 @@ export function SchedulePlannerView({ uid, workspace, onRefresh }: SchedulePlann
             key={day.key}
             className={`rounded-xl border p-3 ${
               day.key === today
-                ? 'border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40 dark:border-indigo-700'
+                ? 'border-green-400 bg-green-50/70 dark:bg-green-950/40 dark:border-green-700'
                 : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
             }`}
           >
@@ -250,7 +250,7 @@ export function SchedulePlannerView({ uid, workspace, onRefresh }: SchedulePlann
         </div>
         <button
           type="submit"
-          className="md:col-span-1 h-9 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium inline-flex items-center justify-center gap-1"
+          className="md:col-span-1 h-9 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-medium inline-flex items-center justify-center gap-1"
         >
           <Plus className="w-4 h-4" />
         </button>
@@ -297,7 +297,7 @@ export function SchedulePlannerView({ uid, workspace, onRefresh }: SchedulePlann
                       {done ? (
                         <CheckCircle2 className="w-4 h-4 text-teal-600" />
                       ) : (
-                        <Circle className="w-4 h-4 text-slate-300 dark:text-slate-600 hover:text-indigo-500" />
+                        <Circle className="w-4 h-4 text-slate-300 dark:text-slate-600 hover:text-green-500" />
                       )}
                     </button>
                     <div className="min-w-0">

@@ -499,12 +499,12 @@ export function EdupathAIChat({
   return (
     <div className="h-[calc(100vh-8.5rem)] min-h-[540px] flex rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
       {/* Conversation Sidebar */}
-      <aside className="hidden md:flex w-72 shrink-0 flex-col border-r border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0D1526]">
+      <aside className="hidden md:flex w-72 shrink-0 flex-col border-r border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0A0D11]">
         <div className="p-3.5 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
           <button
             type="button"
             onClick={handleNewConversation}
-            className="w-full h-9 inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition-colors"
+            className="w-full h-9 inline-flex items-center justify-center gap-2 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-medium transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             New conversation
@@ -516,7 +516,7 @@ export function EdupathAIChat({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search conversations"
-              className="w-full h-8 pl-8 pr-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+              className="w-full h-8 pl-8 pr-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-green-500/30"
             />
           </div>
         </div>
@@ -532,7 +532,7 @@ export function EdupathAIChat({
                   key={conv.id}
                   className={`group rounded-lg px-2.5 py-2 transition-colors ${
                     isActive
-                      ? 'bg-indigo-50 dark:bg-indigo-950/60'
+                      ? 'bg-green-50 dark:bg-green-950/60'
                       : 'hover:bg-slate-100 dark:hover:bg-slate-800/60'
                   }`}
                 >
@@ -546,7 +546,7 @@ export function EdupathAIChat({
                         if (e.key === 'Enter') handleRenameSubmit(conv.id);
                         if (e.key === 'Escape') setEditingId(null);
                       }}
-                      className="w-full px-2 py-1 text-xs rounded border border-indigo-400 bg-white dark:bg-slate-950 focus:outline-none"
+                      className="w-full px-2 py-1 text-xs rounded border border-green-400 bg-white dark:bg-slate-950 focus:outline-none"
                     />
                   ) : (
                     <div className="flex items-start justify-between gap-2">
@@ -555,7 +555,7 @@ export function EdupathAIChat({
                         onClick={() => setActiveConvId(conv.id)}
                         className="flex-1 text-left min-w-0"
                       >
-                        <p className={`text-xs font-medium truncate ${isActive ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-800 dark:text-slate-200'}`}>
+                        <p className={`text-xs font-medium truncate ${isActive ? 'text-green-700 dark:text-green-300' : 'text-slate-800 dark:text-slate-200'}`}>
                           {conv.title}
                         </p>
                         <p className="text-[11px] text-slate-400 truncate mt-0.5">
@@ -635,7 +635,7 @@ export function EdupathAIChat({
         <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6">
           {messages.length === 0 ? (
             <div className="max-w-2xl mx-auto py-8">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+              <div className="w-10 h-10 rounded-xl bg-green-50 dark:bg-green-950/60 text-green-600 dark:text-green-400 flex items-center justify-center mb-4">
                 <MessageSquare className="w-5 h-5" />
               </div>
               <h3 className="font-display text-xl font-semibold text-slate-900 dark:text-white">
@@ -671,7 +671,7 @@ export function EdupathAIChat({
                     key={qa.label}
                     type="button"
                     onClick={() => sendMessage(qa.prompt)}
-                    className="text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+                    className="text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-green-300 dark:hover:border-green-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                   >
                     <p className="text-sm font-medium text-slate-800 dark:text-slate-200">{qa.label}</p>
                     <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">{qa.prompt}</p>
@@ -727,7 +727,7 @@ export function EdupathAIChat({
 
               {isLoading && (
                 <div className="inline-flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-indigo-600" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-green-600" />
                   <span>Generating response…</span>
                 </div>
               )}
@@ -736,7 +736,7 @@ export function EdupathAIChat({
                 <button
                   type="button"
                   onClick={handleRegenerate}
-                  className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-green-600 dark:hover:text-green-400 transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Regenerate last response
@@ -838,7 +838,7 @@ export function EdupathAIChat({
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder={voiceMode ? 'Voice mode is on. Speak, or type here…' : 'Ask EDUPATH AI anything about your learning…'}
-                className="flex-1 min-h-[44px] max-h-36 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"
+                className="flex-1 min-h-[44px] max-h-36 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 resize-none focus:outline-none focus:ring-2 focus:ring-green-500/40 focus:border-green-500"
               />
 
               <button

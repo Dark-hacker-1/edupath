@@ -10,7 +10,7 @@ interface AuthPageProps {
 }
 
 const inputClass =
-  'w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500';
+  'w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-green-500';
 
 export function AuthPage({ onAuthenticated, onBack, notice }: AuthPageProps) {
   const [mode, setMode] = useState<'signin' | 'register'>('signin');
@@ -52,7 +52,7 @@ export function AuthPage({ onAuthenticated, onBack, notice }: AuthPageProps) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-slate-50 dark:bg-[#0B1120]">
+    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-slate-50 dark:bg-[#07090C]">
       <div className="w-full max-w-md">
         <button
           type="button"
@@ -136,7 +136,7 @@ export function AuthPage({ onAuthenticated, onBack, notice }: AuthPageProps) {
             <button
               type="submit"
               disabled={busy}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-medium transition-colors"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-green-600 hover:bg-green-700 disabled:opacity-60 text-white text-sm font-medium transition-colors"
             >
               {busy && <Loader2 className="w-4 h-4 animate-spin" />}
               {isRegister ? 'Create account' : 'Sign in'}
@@ -148,7 +148,7 @@ export function AuthPage({ onAuthenticated, onBack, notice }: AuthPageProps) {
             <button
               type="button"
               onClick={() => switchMode(isRegister ? 'signin' : 'register')}
-              className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+              className="font-medium text-green-600 dark:text-green-400 hover:underline"
             >
               {isRegister ? 'Sign in' : 'Create an account'}
             </button>
