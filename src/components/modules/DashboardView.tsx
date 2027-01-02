@@ -7,6 +7,10 @@ import {
   CalendarDays,
   BookOpen,
   FolderGit2,
+  Target,
+  Award,
+  ListChecks,
+  Flame,
 } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { computeStudyStreak, formatDateTime } from '../../lib/db';
@@ -82,91 +86,123 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
 
   const greetingName = profile?.displayName?.split(' ')[0] || 'Learner';
 
+  const metrics = [
+    {
+      label: 'Roadmap progress',
+      value: `${roadmapProgress}%`,
+      sub: `${completedObjectives} of ${activeObjectives.length} objectives done`,
+      icon: Target,
+      iconClass: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300',
+      barClass: 'bg-indigo-600',
+      bar: roadmapProgress,
+    },
+    {
+      label: 'Skills demonstrated',
+      value: String(demonstratedSkills.length),
+      sub: `${developingSkills.length} developing · ${gapSkills.length} gaps`,
+      icon: Award,
+      iconClass: 'bg-teal-100 text-teal-700 dark:bg-teal-950 dark:text-teal-300',
+      barClass: 'bg-teal-600',
+      bar: skills.length ? Math.round((demonstratedSkills.length / skills.length) * 100) : 0,
+    },
+    {
+      label: 'Tasks completed',
+      value: String(completedTasks.length),
+      sub: `${pendingTasks.length} pending`,
+      icon: ListChecks,
+      iconClass: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300',
+      barClass: 'bg-blue-600',
+      bar: tasks.length ? Math.round((completedTasks.length / tasks.length) * 100) : 0,
+    },
+    {
+      label: 'Study this week',
+      value: `${weeklyMinutesTotal}m`,
+      sub: `${streakDays}-day streak`,
+      icon: Flame,
+      iconClass: 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300',
+      barClass: 'bg-amber-500',
+      bar: Math.min(100, Math.round((weeklyMinutesTotal / 420) * 100)),
+    },
+  ];
+
   return (
     <div className="space-y-8">
       {/* Header Welcome */}
-      <div className="brand-glow flex flex-col sm:flex-row sm:items-end justify-between gap-4 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-        <div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">
-            {profile?.targetRole ? `Target role: ${profile.targetRole}` : 'Exploring learning pathways'}
-            {profile?.weeklyHours ? ` · ${profile.weeklyHours} hrs/week available` : ''}
-          </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
-            Welcome back, {greetingName}
-          </h1>
-          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
-            {profile?.careerObjectives ||
-              'Set a learning objective or ask EDUPATH AI to map your skills into a personalized study roadmap.'}
-          </p>
-        </div>
+      <section className="relative overflow-hidden rounded-2xl brand-gradient text-white shadow-lg">
+        <div
+          className="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_90%_10%,#ffffff,transparent_40%)]"
+          aria-hidden="true"
+        />
+        <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wider text-white/80">
+              {profile?.targetRole ? `Target role · ${profile.targetRole}` : 'Exploring learning pathways'}
+              {profile?.weeklyHours ? ` · ${profile.weeklyHours} hrs/week` : ''}
+            </p>
+            <h1 className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight">
+              Welcome back, {greetingName}
+            </h1>
+            <p className="mt-2 text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl">
+              {profile?.careerObjectives ||
+                'Set a learning objective or ask EDUPATH AI to map your skills into a personalized study roadmap.'}
+            </p>
+          </div>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => onNavigate('roadmap')}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
-          >
-            <Compass className="w-4 h-4" />
-            Roadmap
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('ai')}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors whitespace-nowrap"
-          >
-            <MessageSquare className="w-4 h-4" />
-            Ask EDUPATH AI
-          </button>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => onNavigate('roadmap')}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg bg-white/15 hover:bg-white/25 border border-white/30 transition-colors whitespace-nowrap"
+            >
+              <Compass className="w-4 h-4" />
+              View roadmap
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('ai')}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 shadow-sm transition-colors whitespace-nowrap"
+            >
+              <MessageSquare className="w-4 h-4" />
+              Ask EDUPATH AI
+            </button>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Real Computed Metrics Strip (Zero Hardcoded Data) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-          <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">Roadmap Progress</p>
-          <p className="font-mono text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
-            {roadmapProgress}%
-          </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-            {completedObjectives} of {activeObjectives.length} objectives
-          </p>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-          <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">Skills Demonstrated</p>
-          <p className="font-mono text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
-            {demonstratedSkills.length}
-          </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-            {developingSkills.length} developing · {gapSkills.length} gaps
-          </p>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-          <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">Tasks Completed</p>
-          <p className="font-mono text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
-            {completedTasks.length}
-          </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-            {pendingTasks.length} pending
-          </p>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-          <p className="text-xs text-slate-500 dark:text-slate-400 mb-2">7-Day Activity</p>
-          <p className="font-mono text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
-            {weeklyMinutesTotal}m
-          </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-            {streakDays}-day consistency streak
-          </p>
-        </div>
+      {/* Key metrics */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        {metrics.map((m) => {
+          const Icon = m.icon;
+          return (
+            <div
+              key={m.label}
+              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <p className="text-sm font-medium text-slate-600 dark:text-slate-400">{m.label}</p>
+                <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${m.iconClass}`}>
+                  <Icon className="w-4 h-4" />
+                </span>
+              </div>
+              <p className="mt-3 font-display text-3xl font-bold text-slate-900 dark:text-white tabular-nums">
+                {m.value}
+              </p>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 tabular-nums">{m.sub}</p>
+              <div className="mt-4 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div
+                  className={`h-full rounded-full transition-all duration-500 ${m.barClass}`}
+                  style={{ width: `${Math.max(0, Math.min(100, m.bar))}%` }}
+                />
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Weekly Learning Activity Chart */}
-        <section className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+        <section className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
           <div className="flex items-center justify-between mb-5">
             <div>
               <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
@@ -222,7 +258,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
         </section>
 
         {/* Current Roadmap Snapshot */}
-        <section className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 flex flex-col">
+        <section className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
               Current Roadmap
@@ -299,7 +335,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
       {/* Bottom 3-Column Overview */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Skill Gaps & Status */}
-        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
               Priority Skill Gaps
@@ -333,7 +369,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
         </section>
 
         {/* Recent AI Conversations & Projects */}
-        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
               Recent Activity & Chats
@@ -392,7 +428,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
         </section>
 
         {/* Recommended Verified Resources */}
-        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
               Recommended Resources
