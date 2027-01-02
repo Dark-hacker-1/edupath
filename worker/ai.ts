@@ -23,6 +23,8 @@ interface GenerateOptions {
   parts: Part[];
   system?: string;
   schema?: unknown;
+  /** Output-token budget. Smaller budgets reply faster. */
+  maxTokens?: number;
 }
 
 const DEFAULT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
@@ -76,7 +78,7 @@ export async function generate(env: Env, options: GenerateOptions): Promise<unkn
       ...(options.system ? [{ role: 'system', content: options.system }] : []),
       { role: 'user', content: prompt },
     ],
-    max_tokens: 8192,
+    max_tokens: options.maxTokens ?? 8192,
     ...(options.schema ? { response_format: { type: 'json_schema', json_schema: options.schema } } : {}),
   };
 

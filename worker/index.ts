@@ -89,7 +89,11 @@ const chat: Handler = async (request, env) => {
     `Learner message:\n${message}`,
   );
 
-  const reply = await generate(env, { system: systemInstruction, parts: [{ text: prompt }] });
+  const reply = await generate(env, {
+    system: systemInstruction,
+    parts: [{ text: prompt }],
+    maxTokens: voiceMode ? 400 : 2048,
+  });
   return json({ reply });
 };
 

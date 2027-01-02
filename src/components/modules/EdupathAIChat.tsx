@@ -671,7 +671,7 @@ export function EdupathAIChat({
                     {msg.createdAt ? <span>· {formatDateTime(msg.createdAt)}</span> : null}
                   </div>
                   {msg.role === 'user' ? (
-                    <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-indigo-600 text-white px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap">
+                    <div className="max-w-[85%] rounded-2xl rounded-tr-sm brand-gradient text-white px-4 py-3 shadow-sm text-sm leading-relaxed whitespace-pre-wrap">
                       {msg.content}
                     </div>
                   ) : (
@@ -823,7 +823,7 @@ export function EdupathAIChat({
                 onClick={() => sendMessage()}
                 disabled={!input.trim() || isLoading}
                 aria-label="Send message"
-                className="h-11 w-11 shrink-0 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center disabled:opacity-40 transition-colors"
+                className="h-11 w-11 shrink-0 rounded-xl brand-gradient hover:opacity-90 text-white flex items-center justify-center shadow-sm disabled:opacity-40 transition-colors"
               >
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               </button>

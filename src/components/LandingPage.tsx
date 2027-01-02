@@ -165,7 +165,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
               Learn Smarter · Build Skills · Reach Your Goals
             </p>
             <h1 className="font-display font-bold tracking-tight text-slate-900 dark:text-white text-balance leading-[1.08] text-[clamp(2.25rem,4vw,3.6rem)]">
-              Your Learning Journey, Powered by Intelligence.
+              Your Learning Journey, <span className="brand-gradient-text">Powered by Intelligence.</span>
             </h1>
             <p className="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
               Discover your skills, identify what you need to learn, and follow a personalized roadmap to achieve your goals with EDUPATH AI.
