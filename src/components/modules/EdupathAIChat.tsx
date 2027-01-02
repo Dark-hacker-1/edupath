@@ -464,6 +464,10 @@ export function EdupathAIChat({
   }, [voiceMode, isLoading, speaking, listenTick]);
 
   const startVoiceMode = () => {
+    if (typeof window !== 'undefined' && !window.isSecureContext) {
+      setVoiceNotice('Voice needs a secure address. Open EDUPATH at http://localhost:3000 on this computer, or use https://, so the browser allows the microphone.');
+      return;
+    }
     if (!voiceSupported) {
       setVoiceNotice('Voice input is not available in this browser. Try Chrome, Edge, or Safari.');
       return;
@@ -641,6 +645,25 @@ export function EdupathAIChat({
                 Ask about programming, cybersecurity concepts, networking, cloud fundamentals, study plans, resume feedback, or interview prep.
                 Use <span className="font-medium">Voice mode</span> to talk instead of type.
               </p>
+
+              <button
+                type="button"
+                onClick={startVoiceMode}
+                disabled={!voiceSupported}
+                className="mt-6 w-full text-left flex items-center gap-4 p-5 rounded-2xl brand-gradient text-white shadow-md hover:opacity-95 transition-opacity disabled:opacity-50"
+              >
+                <span className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                  <Mic className="w-6 h-6" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-display text-base font-semibold">Talk to EDUPATH AI</span>
+                  <span className="block text-sm text-white/85 mt-0.5">
+                    {voiceSupported
+                      ? 'Ask out loud. Your question is sent when you pause, and the answer is read back to you.'
+                      : 'Voice needs Chrome, Edge, or Safari.'}
+                  </span>
+                </span>
+              </button>
 
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {QUICK_ACTIONS.map((qa) => (
