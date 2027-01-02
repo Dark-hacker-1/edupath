@@ -25,12 +25,22 @@ interface GenerateOptions {
   schema?: unknown;
   /** Output-token budget. Smaller budgets reply faster. */
   maxTokens?: number;
+  /** Top-level array the reply must contain with at least one item. Missing or empty replies are retried. */
+  requiredList?: string;
 }
 
 const DEFAULT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const TIMEOUT_MS = 90_000;
 const MAX_PROMPT_CHARS = 50_000; // keeps prompt + reply inside the model's context window
 const MAX_DOC_CHARS = 20_000;
+const MAX_ATTEMPTS = 2;
+const INCOMPLETE_MESSAGE = 'The AI answer was incomplete. Please try again.';
+
+function hasRequiredList(value: unknown, key: string | undefined): boolean {
+  if (!key) return true;
+  const list = (value as Record<string, unknown> | null)?.[key];
+  return Array.isArray(list) && list.length > 0;
+}
 
 function withTimeout<T>(work: Promise<T>): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -83,9 +93,9 @@ export async function generate(env: Env, options: GenerateOptions): Promise<unkn
   };
 
   let failure = new HttpError(502, 'The AI service did not respond. Please try again.');
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     try {
-      // If strict JSON mode failed, the retry asks for the same JSON in plain words.
+      // If strict JSON mode failed or returned an empty list, the retry asks for the same JSON in plain words.
       const request =
         attempt > 0 && options.schema
           ? {
@@ -93,7 +103,7 @@ export async function generate(env: Env, options: GenerateOptions): Promise<unkn
               messages: [
                 {
                   role: 'system',
-                  content: `Reply with one JSON object only, matching this JSON Schema: ${JSON.stringify(options.schema)}`,
+                  content: `Reply with one JSON object only, matching this JSON Schema: ${JSON.stringify(options.schema)}. Every required list must contain at least one item.`,
                 },
                 ...input.messages,
               ],
@@ -102,11 +112,16 @@ export async function generate(env: Env, options: GenerateOptions): Promise<unkn
       const reply = readReply(await withTimeout(ai.run(model, request)));
       if (!options.schema) {
         if (typeof reply === 'string' && reply.trim()) return reply.trim();
+        console.error(`[ai] ${model} returned an empty text reply (type ${typeof reply}).`);
       } else {
         const parsed = typeof reply === 'string' ? parseJson(reply) : reply;
-        if (parsed && typeof parsed === 'object') return parsed;
+        if (parsed && typeof parsed === 'object' && hasRequiredList(parsed, options.requiredList)) return parsed;
+        const preview = typeof reply === 'string' ? reply.slice(0, 300) : JSON.stringify(reply)?.slice(0, 300);
+        console.error(
+          `[ai] ${model} attempt ${attempt + 1} gave an unusable structured reply (${options.requiredList ?? 'object'} missing or empty): ${preview}`,
+        );
       }
-      failure = new HttpError(502, 'The AI answer was incomplete. Please try again.');
+      failure = new HttpError(502, INCOMPLETE_MESSAGE);
     } catch (err) {
       const detail = err instanceof Error ? err.message : String(err);
       console.error(`[ai] ${model} failed:`, detail);
