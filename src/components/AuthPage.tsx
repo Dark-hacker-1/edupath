@@ -60,7 +60,6 @@ export function AuthPage({ onAuthenticated, onBack, notice }: AuthPageProps) {
           className="flex items-center gap-2 mb-8 text-slate-700 dark:text-slate-200"
         >
           <EdupathLogo size={28} />
-          <span className="font-semibold">EDUPATH</span>
         </button>
 
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
