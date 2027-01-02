@@ -28,7 +28,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore storage failures
     }
-    return 'light';
+    return 'dark';
   });
 
   const [resolved, setResolved] = useState<'light' | 'dark'>(() => resolveTheme(preference));

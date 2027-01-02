@@ -94,7 +94,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B1120] flex flex-col items-center justify-center p-4 sm:p-8">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#07090C] flex flex-col items-center justify-center p-4 sm:p-8">
       <div className="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-10">
         <div className="flex items-center justify-between mb-8">
           <EdupathLogo size={26} />
@@ -105,7 +105,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
 
         <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-8">
           <div
-            className="h-full bg-indigo-600 transition-all duration-300"
+            className="h-full bg-green-600 transition-all duration-300"
             style={{ width: `${((step + 1) / totalSteps) * 100}%` }}
           />
         </div>
@@ -128,7 +128,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                     required
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
-                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   />
                 </div>
                 <div>
@@ -136,7 +136,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                   <select
                     value={educationLevel}
                     onChange={(e) => setEducationLevel(e.target.value)}
-                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   >
                     {EDUCATION_LEVELS.map((lv) => (
                       <option key={lv} value={lv}>{lv}</option>
@@ -151,7 +151,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                     value={institution}
                     onChange={(e) => setInstitution(e.target.value)}
                     placeholder="University, school, or organization"
-                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   />
                 </div>
                 <div>
@@ -159,7 +159,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                   <select
                     value={currentLevel}
                     onChange={(e) => setCurrentLevel(e.target.value)}
-                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   >
                     <option value="Beginner">Beginner</option>
                     <option value="Intermediate">Intermediate</option>
@@ -189,7 +189,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                     value={existingSkills}
                     onChange={(e) => setExistingSkills(e.target.value)}
                     placeholder="HTML, Git, SQL, Linux basics"
-                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   />
                 </div>
                 <div>
@@ -200,7 +200,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                     value={programmingLanguages}
                     onChange={(e) => setProgrammingLanguages(e.target.value)}
                     placeholder="Python, JavaScript, TypeScript"
-                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   />
                 </div>
                 <div>
@@ -211,7 +211,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                     value={interests}
                     onChange={(e) => setInterests(e.target.value)}
                     placeholder="Web Development, Cybersecurity, Cloud Computing, AI"
-                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   />
                 </div>
                 <div>
@@ -223,7 +223,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                     value={previousProjects}
                     onChange={(e) => setPreviousProjects(e.target.value)}
                     placeholder="Briefly list any projects you have worked on"
-                    className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   />
                 </div>
                 <div>
@@ -234,7 +234,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                     value={certifications}
                     onChange={(e) => setCertifications(e.target.value)}
                     placeholder="Any certificates earned or in progress"
-                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   />
                 </div>
               </div>
@@ -261,7 +261,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                     value={careerObjectives}
                     onChange={(e) => setCareerObjectives(e.target.value)}
                     placeholder="What do you want to understand, build, or become ready for over the next 6 months?"
-                    className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -273,7 +273,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                       value={targetRole}
                       onChange={(e) => setTargetRole(e.target.value)}
                       placeholder="Exploring — leave blank if unsure"
-                      className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                      className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                     />
                   </div>
                   <div>
@@ -286,7 +286,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                       max={80}
                       value={weeklyHours}
                       onChange={(e) => setWeeklyHours(Number(e.target.value))}
-                      className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                      className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-green-500/40"
                     />
                   </div>
                   <div>
@@ -296,7 +296,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                     <select
                       value={preferredFormat}
                       onChange={(e) => setPreferredFormat(e.target.value)}
-                      className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                      className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                     >
                       {LEARNING_FORMATS.map((f) => (
                         <option key={f} value={f}>{f}</option>
@@ -311,7 +311,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
                       value={preferredLanguage}
                       onChange={(e) => setPreferredLanguage(e.target.value)}
                       placeholder="English"
-                      className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                      className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                     />
                   </div>
                 </div>
@@ -344,7 +344,7 @@ export function OnboardingWizard({ profile, onComplete, onSkip }: OnboardingWiza
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg bg-green-600 hover:bg-green-700 text-white transition-colors disabled:opacity-60"
             >
               {saving ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

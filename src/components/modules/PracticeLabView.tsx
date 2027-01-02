@@ -200,7 +200,7 @@ export function PracticeLabView({ uid, workspace, onRefresh }: PracticeLabViewPr
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             placeholder="e.g. SQL Joins, React Hooks, HTTP Security"
-            className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+            className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
           />
         </div>
         <div className="md:col-span-2">
@@ -242,7 +242,7 @@ export function PracticeLabView({ uid, workspace, onRefresh }: PracticeLabViewPr
         <button
           type="submit"
           disabled={generating}
-          className="md:col-span-2 h-10 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium inline-flex items-center justify-center gap-2 disabled:opacity-60"
+          className="md:col-span-2 h-10 rounded-lg bg-green-600 hover:bg-green-700 text-white text-sm font-medium inline-flex items-center justify-center gap-2 disabled:opacity-60"
         >
           {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <FlaskConical className="w-4 h-4" />}
           Start
@@ -295,7 +295,7 @@ export function PracticeLabView({ uid, workspace, onRefresh }: PracticeLabViewPr
                   <button
                     type="button"
                     onClick={() => setHintsShown((prev) => ({ ...prev, [q.id]: !prev[q.id] }))}
-                    className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-indigo-600 shrink-0"
+                    className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-green-600 shrink-0"
                   >
                     <Lightbulb className="w-3.5 h-3.5" />
                     Hint
@@ -326,7 +326,7 @@ export function PracticeLabView({ uid, workspace, onRefresh }: PracticeLabViewPr
                               : isWrongPicked
                                 ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200'
                                 : selected
-                                  ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200'
+                                  ? 'border-green-500 bg-green-50 dark:bg-green-950/50 text-green-900 dark:text-green-200'
                                   : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60'
                           }`}
                         >
@@ -342,7 +342,7 @@ export function PracticeLabView({ uid, workspace, onRefresh }: PracticeLabViewPr
                     value={openAnswers[q.id] ?? ''}
                     onChange={(e) => setOpenAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))}
                     placeholder="Write your solution or explanation…"
-                    className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   />
                 )}
 
@@ -381,7 +381,7 @@ export function PracticeLabView({ uid, workspace, onRefresh }: PracticeLabViewPr
                 type="button"
                 disabled={evaluating}
                 onClick={handleSubmitSession}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium disabled:opacity-60"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-sm font-medium disabled:opacity-60"
               >
                 {evaluating && <Loader2 className="w-4 h-4 animate-spin" />}
                 Submit & Evaluate

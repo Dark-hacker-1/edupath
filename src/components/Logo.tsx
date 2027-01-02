@@ -18,7 +18,7 @@ export function EdupathLogo({
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect width="36" height="36" rx="9" fill="#4F46E5" />
+        <rect width="36" height="36" rx="9" fill="#16A34A" />
         <path
           d="M9 24.5C9 20.9 11.9 18 15.5 18H19C22.3 18 25 15.3 25 12V10.5"
           stroke="#FFFFFF"

@@ -166,9 +166,9 @@ function EdupathApp() {
 
   if (authStatus === 'checking' || authStatus === 'syncing') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B1120] text-slate-500">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#07090C] text-slate-500">
         <div className="flex items-center gap-2.5 text-sm">
-          <Loader2 className="w-4 h-4 animate-spin text-indigo-600" />
+          <Loader2 className="w-4 h-4 animate-spin text-green-600" />
           <span>{authStatus === 'syncing' ? 'Loading your saved data…' : 'Loading EDUPATH…'}</span>
         </div>
       </div>

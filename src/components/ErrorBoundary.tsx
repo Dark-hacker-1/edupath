@@ -35,7 +35,7 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0B1120] p-6">
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#07090C] p-6">
           <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-center">
             <div className="mx-auto mb-4 w-11 h-11 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
               <AlertCircle className="w-5 h-5" />
@@ -46,7 +46,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">{this.state.message}</p>
             <button
               onClick={() => window.location.reload()}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors"
             >
               <RefreshCw className="w-4 h-4" />
               Reload EDUPATH

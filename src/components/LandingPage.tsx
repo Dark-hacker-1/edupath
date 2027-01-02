@@ -100,9 +100,9 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
   };
 
   return (
-    <div id="home" className="min-h-screen bg-white dark:bg-[#0B1120] text-slate-900 dark:text-slate-100">
+    <div id="home" className="min-h-screen bg-white dark:bg-[#07090C] text-slate-900 dark:text-slate-100">
       {/* Top Bar Contract: 3 zones */}
-      <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#0B1120]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+      <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#07090C]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
           <a href="#home" className="whitespace-nowrap shrink-0">
             <EdupathLogo size={28} />
@@ -120,7 +120,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
             <button
               type="button"
               onClick={onEnterApp}
-              className="px-4 py-2 text-sm font-medium rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors whitespace-nowrap shrink-0"
+              className="px-4 py-2 text-sm font-medium rounded-lg bg-green-600 hover:bg-green-700 text-white transition-colors whitespace-nowrap shrink-0"
             >
               Open Workspace
             </button>
@@ -137,7 +137,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] px-6 py-4 space-y-3">
+          <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#07090C] px-6 py-4 space-y-3">
             <div className="flex flex-col gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
               <a href="#features" onClick={() => setMobileMenuOpen(false)} className="py-1.5">Features</a>
               <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="py-1.5">How It Works</a>
@@ -148,7 +148,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
               <button
                 type="button"
                 onClick={() => { setMobileMenuOpen(false); onEnterApp(); }}
-                className="flex-1 py-2 text-sm font-medium rounded-lg bg-indigo-600 text-white"
+                className="flex-1 py-2 text-sm font-medium rounded-lg bg-green-600 text-white"
               >
                 Open Workspace
               </button>
@@ -161,7 +161,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
       <section className="max-w-7xl mx-auto px-6 pt-16 pb-20 lg:pt-24 lg:pb-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400 mb-4 tracking-wide">
+            <p className="text-xs font-medium text-green-600 dark:text-green-400 mb-4 tracking-wide">
               Learn Smarter · Build Skills · Reach Your Goals
             </p>
             <h1 className="font-display font-bold tracking-tight text-slate-900 dark:text-white text-balance leading-[1.08] text-[clamp(2.25rem,4vw,3.6rem)]">
@@ -174,7 +174,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
               <button
                 type="button"
                 onClick={onEnterApp}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-green-600 hover:bg-green-700 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0"
               >
                 <span>Start Learning</span>
                 <ArrowRight className="w-4 h-4" />
@@ -237,7 +237,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
       {/* How It Works */}
       <section id="how-it-works" className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
         <div className="max-w-2xl mb-14">
-          <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400 mb-3">How It Works</p>
+          <p className="text-xs font-medium text-green-600 dark:text-green-400 mb-3">How It Works</p>
           <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
             Four deliberate stages from curiosity to documented capability.
           </h2>
@@ -249,7 +249,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
               key={step.number}
               className="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col"
             >
-              <span className="font-mono text-xs text-indigo-600 dark:text-indigo-400 tabular-nums mb-3">
+              <span className="font-mono text-xs text-green-600 dark:text-green-400 tabular-nums mb-3">
                 {step.number}.
               </span>
               <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2.5">
@@ -267,7 +267,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
       <section id="features" className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40">
         <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
           <div className="max-w-2xl mb-14">
-            <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400 mb-3">Core Modules</p>
+            <p className="text-xs font-medium text-green-600 dark:text-green-400 mb-3">Core Modules</p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
               Everything required to plan, practice, build, and track real progress.
             </h2>
@@ -276,7 +276,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <article className="md:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 flex flex-col justify-between gap-6">
               <div>
-                <MessageSquare className="w-5 h-5 text-indigo-600 dark:text-indigo-400 mb-4" />
+                <MessageSquare className="w-5 h-5 text-green-600 dark:text-green-400 mb-4" />
                 <h3 className="font-display text-xl font-semibold text-slate-900 dark:text-white mb-2">
                   EDUPATH AI — Your Personal AI Learning Companion
                 </h3>
@@ -314,7 +314,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
             </article>
 
             <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8">
-              <FlaskConical className="w-5 h-5 text-indigo-600 dark:text-indigo-400 mb-4" />
+              <FlaskConical className="w-5 h-5 text-green-600 dark:text-green-400 mb-4" />
               <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-white mb-2">
                 Interactive Practice Lab
               </h3>
@@ -381,7 +381,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
             />
           </div>
           <div className="lg:col-span-6 space-y-4">
-            <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400">EDUPATH AI</p>
+            <p className="text-xs font-medium text-green-600 dark:text-green-400">EDUPATH AI</p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
               Context-aware guidance, without model clutter.
             </h2>
@@ -435,7 +435,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
       {/* FAQ */}
       <section className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40">
         <div className="max-w-3xl mx-auto px-6 py-20 lg:py-24">
-          <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400 mb-3">Frequently Asked Questions</p>
+          <p className="text-xs font-medium text-green-600 dark:text-green-400 mb-3">Frequently Asked Questions</p>
           <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white mb-10">
             Clear answers before you begin.
           </h2>
@@ -470,7 +470,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
       <section id="contact" className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400 mb-3">Start With Purpose</p>
+            <p className="text-xs font-medium text-green-600 dark:text-green-400 mb-3">Start With Purpose</p>
             <h2 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
               Build a learning system that fits your real schedule.
             </h2>
@@ -481,7 +481,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
               <button
                 type="button"
                 onClick={onEnterApp}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-green-600 hover:bg-green-700 text-white text-sm font-medium transition-colors"
               >
                 <span>Open Workspace</span>
                 <ArrowRight className="w-4 h-4" />
@@ -513,14 +513,14 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
                     placeholder="Your name"
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
-                    className="h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   />
                   <input
                     type="email"
                     placeholder="Your email"
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
-                    className="h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                   />
                 </div>
                 <textarea
@@ -528,7 +528,7 @@ export function LandingPage({ onEnterApp }: { onEnterApp: () => void }) {
                   placeholder="How can we help?"
                   value={contactMessage}
                   onChange={(e) => setContactMessage(e.target.value)}
-                  className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                  className="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/40"
                 />
                 <button
                   type="submit"

@@ -151,7 +151,7 @@ export function ProjectsWorkspaceView({ uid, workspace, onRefresh }: ProjectsWor
           type="button"
           disabled={suggesting}
           onClick={handleSuggest}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-indigo-300 dark:border-indigo-700 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-xs font-medium self-start"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-green-300 dark:border-green-700 bg-green-50/70 dark:bg-green-950/50 text-green-700 dark:text-green-300 text-xs font-medium self-start"
         >
           {suggesting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
           Suggest Projects for My Level
@@ -170,10 +170,10 @@ export function ProjectsWorkspaceView({ uid, workspace, onRefresh }: ProjectsWor
           {suggestions.map((sp) => (
             <div
               key={sp.title}
-              className="bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-900/60 rounded-xl p-5 flex flex-col justify-between gap-4"
+              className="bg-green-50/50 dark:bg-green-950/20 border border-green-200 dark:border-green-900/60 rounded-xl p-5 flex flex-col justify-between gap-4"
             >
               <div>
-                <p className="text-[11px] capitalize text-indigo-600 dark:text-indigo-400 font-medium mb-1">
+                <p className="text-[11px] capitalize text-green-600 dark:text-green-400 font-medium mb-1">
                   Suggested · {sp.difficulty}
                 </p>
                 <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">{sp.title}</h3>
@@ -185,7 +185,7 @@ export function ProjectsWorkspaceView({ uid, workspace, onRefresh }: ProjectsWor
               <button
                 type="button"
                 onClick={() => handleAdoptSuggestion(sp)}
-                className="w-full py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium"
+                className="w-full py-2 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-medium"
               >
                 Add to Workspace
               </button>

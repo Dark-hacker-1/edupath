@@ -65,7 +65,7 @@ export function ProfileView({ uid, workspace, onRefresh }: ProfileViewProps) {
             className="w-14 h-14 rounded-full object-cover border border-slate-200 dark:border-slate-700"
           />
         ) : (
-          <div className="w-14 h-14 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-display font-semibold text-lg flex items-center justify-center">
+          <div className="w-14 h-14 rounded-full bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-300 font-display font-semibold text-lg flex items-center justify-center">
             {(p?.displayName || 'L').slice(0, 1).toUpperCase()}
           </div>
         )}
@@ -163,7 +163,7 @@ export function ProfileView({ uid, workspace, onRefresh }: ProfileViewProps) {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-sm font-medium disabled:opacity-60"
           >
             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
             Save Profile

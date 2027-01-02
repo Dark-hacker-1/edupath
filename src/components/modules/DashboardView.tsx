@@ -92,8 +92,8 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
       value: `${roadmapProgress}%`,
       sub: `${completedObjectives} of ${activeObjectives.length} objectives done`,
       icon: Target,
-      iconClass: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300',
-      barClass: 'bg-indigo-600',
+      iconClass: 'bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300',
+      barClass: 'bg-green-600',
       bar: roadmapProgress,
     },
     {
@@ -160,7 +160,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
             <button
               type="button"
               onClick={() => onNavigate('ai')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 shadow-sm transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg bg-white text-green-700 hover:bg-green-50 shadow-sm transition-colors whitespace-nowrap"
             >
               <MessageSquare className="w-4 h-4" />
               Ask EDUPATH AI
@@ -215,7 +215,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
             <button
               type="button"
               onClick={() => onNavigate('analytics')}
-              className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap"
+              className="text-xs font-medium text-green-600 dark:text-green-400 hover:underline whitespace-nowrap"
             >
               View analytics
             </button>
@@ -229,7 +229,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('practice')}
-                className="mt-4 px-3.5 py-2 text-xs font-medium rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors"
+                className="mt-4 px-3.5 py-2 text-xs font-medium rounded-lg bg-green-600 hover:bg-green-700 text-white transition-colors"
               >
                 Open Practice Lab
               </button>
@@ -266,7 +266,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
             <button
               type="button"
               onClick={() => onNavigate('roadmap')}
-              className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap"
+              className="text-xs font-medium text-green-600 dark:text-green-400 hover:underline whitespace-nowrap"
             >
               Manage
             </button>
@@ -322,7 +322,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('roadmap')}
-                className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white"
+                className="mt-4 inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg bg-green-600 hover:bg-green-700 text-white"
               >
                 Create roadmap
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -343,7 +343,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
             <button
               type="button"
               onClick={() => onNavigate('roadmap')}
-              className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
+              className="text-xs text-green-600 dark:text-green-400 hover:underline"
             >
               Analyze
             </button>
@@ -377,7 +377,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
             <button
               type="button"
               onClick={() => onNavigate('ai')}
-              className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
+              className="text-xs text-green-600 dark:text-green-400 hover:underline"
             >
               Open AI
             </button>
@@ -390,7 +390,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('ai', 'Analyze my skills and suggest where I should focus first.')}
-                className="text-xs font-medium text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 hover:underline"
+                className="text-xs font-medium text-green-600 dark:text-green-400 inline-flex items-center gap-1 hover:underline"
               >
                 Ask EDUPATH AI where to start <ArrowRight className="w-3.5 h-3.5" />
               </button>
@@ -402,7 +402,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('ai')}
-                    className="text-left min-w-0 hover:text-indigo-600 dark:hover:text-indigo-400"
+                    className="text-left min-w-0 hover:text-green-600 dark:hover:text-green-400"
                   >
                     <p className="font-medium text-slate-800 dark:text-slate-200 truncate">{c.title}</p>
                     <p className="text-slate-400 truncate mt-0.5">{formatDateTime(c.updatedAt)}</p>
@@ -415,7 +415,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('projects')}
-                    className="text-left min-w-0 hover:text-indigo-600 dark:hover:text-indigo-400"
+                    className="text-left min-w-0 hover:text-green-600 dark:hover:text-green-400"
                   >
                     <p className="font-medium text-slate-800 dark:text-slate-200 truncate">{p.title}</p>
                     <p className="text-slate-400 mt-0.5 capitalize">{p.status.replace('_', ' ')}</p>
@@ -436,7 +436,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
             <button
               type="button"
               onClick={() => onNavigate('resources')}
-              className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
+              className="text-xs text-green-600 dark:text-green-400 hover:underline"
             >
               Browse all
             </button>
@@ -450,7 +450,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
                   rel="noopener noreferrer"
                   className="group block text-xs"
                 >
-                  <p className="font-medium text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 flex items-center gap-1.5">
+                  <p className="font-medium text-slate-800 dark:text-slate-200 group-hover:text-green-600 dark:group-hover:text-green-400 flex items-center gap-1.5">
                     <BookOpen className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     <span className="truncate">{res.title}</span>
                   </p>
@@ -464,7 +464,7 @@ export function DashboardView({ data, onNavigate }: DashboardViewProps) {
           <button
             type="button"
             onClick={() => onNavigate('schedule')}
-            className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 w-full flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"
+            className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 w-full flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400"
           >
             <span className="inline-flex items-center gap-1.5">
               <CalendarDays className="w-3.5 h-3.5" />

@@ -113,7 +113,7 @@ export function ResourceCenterView({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search topics, providers, or guides"
-            className="w-full h-9 pl-9 pr-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+            className="w-full h-9 pl-9 pr-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-green-500/30"
           />
         </div>
         <select
@@ -145,7 +145,7 @@ export function ResourceCenterView({
           onClick={() => setOnlySaved((v) => !v)}
           className={`md:col-span-1 h-9 px-2 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap ${
             onlySaved
-              ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300'
+              ? 'border-green-500 bg-green-50 dark:bg-green-950/60 text-green-700 dark:text-green-300'
               : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
           }`}
         >
@@ -175,7 +175,7 @@ export function ResourceCenterView({
                   <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-white leading-snug">
                     {res.title}
                   </h2>
-                  <p className="text-[11px] text-indigo-600 dark:text-indigo-400 mt-0.5">{res.provider}</p>
+                  <p className="text-[11px] text-green-600 dark:text-green-400 mt-0.5">{res.provider}</p>
                   <p className="mt-2.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                     {res.description}
                   </p>
@@ -201,7 +201,7 @@ export function ResourceCenterView({
                       <button
                         type="button"
                         onClick={() => handleSaveNote(res)}
-                        className="px-3 py-1 rounded-md bg-indigo-600 text-white text-xs font-medium"
+                        className="px-3 py-1 rounded-md bg-green-600 text-white text-xs font-medium"
                       >
                         Save note
                       </button>
@@ -214,7 +214,7 @@ export function ResourceCenterView({
                         type="button"
                         onClick={() => handleToggle(res, 'saved')}
                         className={`inline-flex items-center gap-1 transition-colors ${
-                          state?.saved ? 'text-indigo-600 dark:text-indigo-400 font-medium' : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
+                          state?.saved ? 'text-green-600 dark:text-green-400 font-medium' : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
                         }`}
                       >
                         <Bookmark className="w-3.5 h-3.5" />
@@ -246,7 +246,7 @@ export function ResourceCenterView({
                       href={res.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap"
+                      className="inline-flex items-center gap-1 font-medium text-green-600 dark:text-green-400 hover:underline whitespace-nowrap"
                     >
                       Open
                       <ExternalLink className="w-3 h-3" />
