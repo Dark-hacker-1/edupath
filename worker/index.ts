@@ -2,6 +2,9 @@
 import { Buffer } from 'node:buffer';
 import type { z } from 'zod';
 import { generate, HttpError, type Env, type Part } from './ai';
+import { handleAccountRoute, type AccountEnv } from './account';
+
+export { AccountDO, SessionDO, UserDataDO } from './account';
 import {
   DOCUMENT_SCHEMA,
   EVALUATION_SCHEMA,
@@ -249,6 +252,10 @@ export default {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
 
+    const clientIp = request.headers.get('cf-connecting-ip') ?? 'local';
+    const accountResponse = await handleAccountRoute(request, env as AccountEnv, url, clientIp);
+    if (accountResponse) return accountResponse;
+
     try {
       if (url.pathname === '/api/health') {
         return json({ status: 'ok', service: 'EDUPATH', aiConfigured: Boolean(env.AI) });
@@ -263,8 +270,7 @@ export default {
         return json({ error: 'Cross-origin requests are not allowed.' }, 403);
       }
       if (env.AI_LIMITER) {
-        const ip = request.headers.get('cf-connecting-ip') ?? 'local';
-        const { success } = await env.AI_LIMITER.limit({ key: ip });
+        const { success } = await env.AI_LIMITER.limit({ key: clientIp });
         if (!success) return json({ error: 'Too many requests. Please wait a minute and try again.' }, 429);
       }
       return await handler(request, env);

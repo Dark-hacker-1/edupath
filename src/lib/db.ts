@@ -17,7 +17,7 @@ import type {
   LearnerWorkspaceData,
 } from '../types/edupath';
 
-const STORAGE_PREFIX = 'edupath_ws_v1_';
+import { STORAGE_PREFIX, trackLocalWrite } from './sync';
 
 function storageKey(key: string): string {
   return `${STORAGE_PREFIX}${key}`;
@@ -36,6 +36,7 @@ function readJson<T>(key: string, fallback: T): T {
 function writeJson<T>(key: string, value: T): void {
   try {
     localStorage.setItem(storageKey(key), JSON.stringify(value));
+    trackLocalWrite(storageKey(key));
   } catch {
     // Ignore storage quota errors gracefully
   }
@@ -519,6 +520,7 @@ export async function deleteConversation(_uid: string, convId: string): Promise<
   );
   try {
     localStorage.removeItem(storageKey(`msgs_${convId}`));
+    trackLocalWrite(storageKey(`msgs_${convId}`));
   } catch {
     // Ignore
   }
